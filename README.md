@@ -10,6 +10,8 @@ pnpm add -D @chan-mai/oxc-config oxlint oxlint-tsgolint oxfmt
 
 `oxlint-tsgolint`はtype-aware lintに使用します。`features.typeAware`を`false`にする場合は不要です。
 
+`features.vize`を有効にする場合は`oxlint-plugin-vize`を追加でインストールします。
+
 ## oxlint
 
 プロジェクトのルートに`oxlint.config.ts`を作成します。
@@ -34,6 +36,7 @@ export default defineOxlintConfig({
 | `react`     | `false` | `react`, `jsx-a11y`pluginとhooks関連のruleを有効化                                                          |
 | `next`      | `false` | `react`と`nextjs`pluginを有効化し、App RouterとPages Routerのファイルで`import/no-default-export`を無効化   |
 | `vitest`    | `false` | `vitest`pluginを有効化                                                                                      |
+| `vize`      | `false` | `oxlint-plugin-vize`を有効化し、`essential`presetのruleを適用。`{ preset }`でpresetを指定できる             |
 | `workers`   | `false` | Cloudflare Workersのエントリポイントで`import/no-default-export`を無効化                                    |
 
 `features.workers`に`true`を指定すると、`**/src/index.{ts,js}`をCloudflare Workersのエントリポイントとして扱います。wranglerの`main`に別のファイルを指定している場合は、`entry`にそのパスを指定してください。`entry`を指定した場合は、指定したパスだけが対象になります。
@@ -52,7 +55,7 @@ export default defineOxlintConfig({
 
 ### Vueファイルの制約
 
-- oxlintは`.vue`ファイルの`<script>`部分だけをlintします。templateはlintされません。
+- oxlintは`.vue`ファイルの`<script>`部分だけをlintします。templateはlintされません。`features.vize`を有効にすると、`oxlint-plugin-vize`によりtemplateもlintされます。templateの診断位置を元のファイル位置として得るには`oxlint-vize`コマンドを利用します。
 - `.vue`ファイルでは`no-unused-vars`を無効にしています。oxlintはtemplate内の変数参照を解析しないため、templateでだけ使う変数を未使用として報告するためです。未使用変数は`vue-tsc`の`noUnusedLocals`で検出してください。
 - type-aware ruleは`.vue`ファイルに適用されません。oxlintがtsgolintへ送るファイルは、拡張子が`js, mjs, cjs, jsx, ts, mts, cts, tsx`のファイルに限定されます。
 

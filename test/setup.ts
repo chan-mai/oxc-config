@@ -13,7 +13,7 @@ declare module 'vitest' {
 
 const root = resolve(import.meta.dirname, '..');
 const fixturesDir = join(root, 'test/fixtures');
-const toolPackages = ['oxlint', 'oxfmt', 'oxlint-tsgolint', 'typescript'];
+const toolPackages = ['oxlint', 'oxfmt', 'oxlint-plugin-vize', 'oxlint-tsgolint', 'typescript'];
 // lint, 整形に不要なbuild script
 const deniedBuilds = ['esbuild'];
 

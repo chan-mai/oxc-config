@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { configuredRules, fixtureDir, runOxlint, severityOf } from './helpers.js';
+import { configuredRules, fixtureDir, runOxlint, runOxlintVize, severityOf } from './helpers.js';
 
 import type { LintResult } from './helpers.js';
 
@@ -8,6 +8,7 @@ type Case = [filename: string, code: string, severity: 'error' | 'warning' | und
 
 interface Fixture {
 	name: string;
+	linter?: 'oxlint-vize';
 	cases: Case[];
 }
 
@@ -87,6 +88,20 @@ const fixtures: Fixture[] = [
 		],
 	},
 	{
+		name: 'vize',
+		linter: 'oxlint-vize',
+		cases: [
+			['app/pages/index.vue', 'vize(vue/multi-word-component-names)', undefined],
+			['app/pages/index.vue', 'vize(vue/require-v-for-key)', 'error'],
+			['app/layouts/default.vue', 'vize(vue/multi-word-component-names)', undefined],
+			['app/layouts/default.vue', 'vize(vue/no-v-html)', 'warning'],
+			['app/app.vue', 'vize(vue/multi-word-component-names)', undefined],
+			['app/error.vue', 'vize(vue/multi-word-component-names)', undefined],
+			['app/error.vue', 'vize(vue/no-v-html)', 'warning'],
+			['app/components/Counter.vue', 'vize(vue/multi-word-component-names)', 'error'],
+		],
+	},
+	{
 		name: 'react',
 		cases: [
 			['src/hooks/useConditional.ts', 'react-hooks(rules-of-hooks)', 'error'],
@@ -112,11 +127,12 @@ const fixtures: Fixture[] = [
 	},
 ];
 
-describe.each(fixtures)('oxlint: $name', ({ name, cases }) => {
+describe.each(fixtures)('oxlint: $name', ({ name, linter, cases }) => {
 	let result: LintResult;
 
 	beforeAll(() => {
-		result = runOxlint(fixtureDir('oxlint', name));
+		const dir = fixtureDir('oxlint', name);
+		result = linter === 'oxlint-vize' ? runOxlintVize(dir, ['app']) : runOxlint(dir);
 	});
 
 	it('writes nothing to stderr', () => {

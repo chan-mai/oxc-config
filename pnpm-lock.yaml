@@ -175,6 +175,9 @@ importers:
       oxlint:
         specifier: 1.93.0
         version: 1.93.0(oxlint-tsgolint@7.0.2007)
+      oxlint-plugin-vize:
+        specifier: 0.923.0
+        version: 0.923.0
       oxlint-tsgolint:
         specifier: 7.0.2007
         version: 7.0.2007
@@ -495,6 +498,10 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
+
+  '@oxlint/plugins@1.78.0':
+    resolution: {integrity: sha512-Ypt8KeRYw+4jUtlPirfcHWMrn5ms12VrrFPD+Mds477/7tJxG1Kcz2Yrg2nVcTQEUx/GdlhS+BUg1kmxNm04Ug==}
+    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
@@ -853,6 +860,58 @@ packages:
   '@vitest/spy@5.1.0':
     resolution: {integrity: sha512-2DPO5OMHWKrBngC+fCmTQqemNF0gidRhp3lxbBmRhW+M1XJrfgPpqNqWVevXtn2f2ufD5ZaR1B6B641aAlcX5A==}
 
+  '@vizejs/native-darwin-arm64@0.923.0':
+    resolution: {integrity: sha512-JTRbvEx6qntPv2ofxmVfD3WgkVZ4q0YfEgNT6bwHsek+4dS0KavLjrQB5G2mdjRlKa9kJQ2qAnVjLVMLV/m3Vg==}
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@vizejs/native-darwin-x64@0.923.0':
+    resolution: {integrity: sha512-w31m7cUp2SI0/s5iizMKXydI1y4fUkHop14lj3E/6r5kWlgc9dF7AAQELmRhSMxnpa3pVRyA+a9D4DkNcDISlw==}
+    engines: {node: '>=22'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@vizejs/native-linux-arm64-gnu@0.923.0':
+    resolution: {integrity: sha512-N0/qQUlmwYuhUvV1D0SWeinZz2Pcn0VY9mOfngAk5s9rx1Mj3+Qj8DiNdbkP3jqVlMPgkkRAZQVoeDlLjp2d2Q==}
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@vizejs/native-linux-arm64-musl@0.923.0':
+    resolution: {integrity: sha512-V++TQ1LNOn7WJpaloRPdwXUdZ9GpUS7tlVYP5pAz9URiyssbOzZCo8pqRxkak/mkjbQ5MhsLzOYgTeOpPpXFYQ==}
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@vizejs/native-linux-x64-gnu@0.923.0':
+    resolution: {integrity: sha512-xjtzh9Mx5s7slfJYOCDNyvBFb5PtrT+nMYBjnGJjIdX+mJMYKNygxX2h3t73rTQSzGWFb5Y3Z7uOPoRovEzlpQ==}
+    engines: {node: '>=22'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@vizejs/native-linux-x64-musl@0.923.0':
+    resolution: {integrity: sha512-oCoTEElCeAybMRWHgQ8OK2D/MZxMstngS9RGi1JED2+yV/coRJJbuNUVctIYfNKqlQg7H6DvvUh4aKtFFGCXGg==}
+    engines: {node: '>=22'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@vizejs/native-win32-arm64-msvc@0.923.0':
+    resolution: {integrity: sha512-kwvxwY9SpN+h3m+HwkqYmWiz0LJt/EcfjrT47EVwzM0Q3qfvn5HtMG3aZV/XHawgijJ8bWsE5JnKDdUXUhJyog==}
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@vizejs/native-win32-x64-msvc@0.923.0':
+    resolution: {integrity: sha512-aRgvKkmtSrocdTgaMN8f7mXDR45kXKQV6ji2+SsJDOBscFyIXu3KIPg8BCa9G5HweJxhH2ZlX0zZDdJ4BrO6zQ==}
+    engines: {node: '>=22'}
+    cpu: [x64]
+    os: [win32]
+
   '@yuku-toolchain/darwin-arm64@0.28.0':
     resolution: {integrity: sha512-ub1u+JMRrLcuDMN2VofXS1GMau5Irl/HKj8raDUN6hYihe/Ed7IVpT9ycqs7vWxQx1j4BPyXr+UOV3gVXVFooA==}
     cpu: [arm64]
@@ -1051,6 +1110,11 @@ packages:
         optional: true
       vite-plus:
         optional: true
+
+  oxlint-plugin-vize@0.923.0:
+    resolution: {integrity: sha512-R3SzSgKfDlgqF5zZhoOX/MNwnV8CtVtejbszieIZX+pg14ay7p/+biX1tg2StRFzoX83ipXNTmTc984sP+6NxA==}
+    engines: {node: ^22 || >= 24}
+    hasBin: true
 
   oxlint-tsgolint@7.0.2007:
     resolution: {integrity: sha512-i8X2qf6VVqFzoNVP34joMKuZpO6T2uXMOgKJaSPFc6p+E3FTnbIGPRbI8K4ZApmtDTMu2CIeGfpzeK1zzGwfnA==}
@@ -1464,6 +1528,8 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.93.0':
     optional: true
 
+  '@oxlint/plugins@1.78.0': {}
+
   '@quansync/fs@1.1.0':
     dependencies:
       quansync: 1.0.0
@@ -1663,6 +1729,30 @@ snapshots:
 
   '@vitest/spy@5.1.0': {}
 
+  '@vizejs/native-darwin-arm64@0.923.0':
+    optional: true
+
+  '@vizejs/native-darwin-x64@0.923.0':
+    optional: true
+
+  '@vizejs/native-linux-arm64-gnu@0.923.0':
+    optional: true
+
+  '@vizejs/native-linux-arm64-musl@0.923.0':
+    optional: true
+
+  '@vizejs/native-linux-x64-gnu@0.923.0':
+    optional: true
+
+  '@vizejs/native-linux-x64-musl@0.923.0':
+    optional: true
+
+  '@vizejs/native-win32-arm64-msvc@0.923.0':
+    optional: true
+
+  '@vizejs/native-win32-x64-msvc@0.923.0':
+    optional: true
+
   '@yuku-toolchain/darwin-arm64@0.28.0':
     optional: true
 
@@ -1798,6 +1888,19 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.78.0
       '@oxfmt/binding-win32-ia32-msvc': 0.78.0
       '@oxfmt/binding-win32-x64-msvc': 0.78.0
+
+  oxlint-plugin-vize@0.923.0:
+    dependencies:
+      '@oxlint/plugins': 1.78.0
+    optionalDependencies:
+      '@vizejs/native-darwin-arm64': 0.923.0
+      '@vizejs/native-darwin-x64': 0.923.0
+      '@vizejs/native-linux-arm64-gnu': 0.923.0
+      '@vizejs/native-linux-arm64-musl': 0.923.0
+      '@vizejs/native-linux-x64-gnu': 0.923.0
+      '@vizejs/native-linux-x64-musl': 0.923.0
+      '@vizejs/native-win32-arm64-msvc': 0.923.0
+      '@vizejs/native-win32-x64-msvc': 0.923.0
 
   oxlint-tsgolint@7.0.2007:
     optionalDependencies:

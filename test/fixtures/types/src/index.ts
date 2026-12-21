@@ -7,7 +7,7 @@ import type { OxfmtConfig } from 'oxfmt';
 import type { OxlintConfig } from 'oxlint';
 
 const lintOptions: OxlintConfigOptions = {
-	features: { nuxt: true, vitest: true },
+	features: { nuxt: true, vitest: true, vize: { preset: 'essential' } },
 	overrides: { ignorePatterns: ['.nuxt/**'] },
 };
 const fmtOptions: OxfmtConfigOptions = {

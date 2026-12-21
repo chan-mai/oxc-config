@@ -42,10 +42,18 @@ export function runBin(dir: string, bin: string, args: string[]): CommandResult 
 }
 
 export function runOxlint(dir: string): LintResult {
-	const result = runBin(dir, 'oxlint', ['-f', 'json']);
+	return runLinter(dir, 'oxlint', []);
+}
+
+export function runOxlintVize(dir: string, targets: string[]): LintResult {
+	return runLinter(dir, 'oxlint-vize', targets);
+}
+
+function runLinter(dir: string, bin: string, targets: string[]): LintResult {
+	const result = runBin(dir, bin, ['-f', 'json', ...targets]);
 	// 1: error診断あり
 	if (result.status !== 0 && result.status !== 1) {
-		throw new Error(`oxlint exited with ${String(result.status)}\n${result.stdout}\n${result.stderr}`);
+		throw new Error(`${bin} exited with ${String(result.status)}\n${result.stdout}\n${result.stderr}`);
 	}
 	const { diagnostics } = JSON.parse(result.stdout) as { diagnostics: RawDiagnostic[] };
 	const normalized = diagnostics
