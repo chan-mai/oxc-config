@@ -25,6 +25,9 @@
 			"types": "./built/oxfmt/index.d.mts"
 		}
 	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"scripts": {
 		"build": "tsdown",
 		"prepack": "pnpm build",
@@ -32,7 +35,8 @@
 		"lint": "pnpm build && oxlint --disable-nested-config",
 		"format": "pnpm build && oxfmt --disable-nested-config",
 		"format:check": "pnpm build && oxfmt --check --disable-nested-config",
-		"test": "vitest run"
+		"test": "vitest run",
+		"release": "semantic-release"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.6",
@@ -40,6 +44,7 @@
 		"oxlint": "1.93.0",
 		"oxlint-plugin-vize": "0.923.0",
 		"oxlint-tsgolint": "7.0.2007",
+		"semantic-release": "26.0.3",
 		"tsdown": "0.23.7",
 		"typescript": "7.0.2",
 		"vitest": "5.1.0"
