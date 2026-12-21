@@ -2,34 +2,34 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { inject } from 'vitest';
 
-export interface Diagnostic {
+export type Diagnostic = {
 	filename: string;
 	code: string;
 	severity: string;
 	message: string;
 	line: number;
 	column: number;
-}
+};
 
-interface RawDiagnostic {
+type RawDiagnostic = {
 	filename: string;
 	// 不要な無効化コメントの診断では未設定
 	code?: string;
 	severity: string;
 	message: string;
 	labels: { span: { line: number; column: number } }[];
-}
+};
 
-export interface CommandResult {
+export type CommandResult = {
 	status: number | null;
 	stdout: string;
 	stderr: string;
-}
+};
 
-export interface LintResult {
+export type LintResult = {
 	diagnostics: Diagnostic[];
 	stderr: string;
-}
+};
 
 export function fixtureDir(...path: string[]): string {
 	return join(inject('workspaceDir'), ...path);
@@ -73,10 +73,10 @@ export function severityOf(diagnostics: Diagnostic[], filename: string, code: st
 	return diagnostics.find(d => d.filename === filename && d.code === code)?.severity;
 }
 
-interface PrintedConfig {
+type PrintedConfig = {
 	rules?: Record<string, unknown>;
 	overrides?: { rules?: Record<string, unknown> }[];
-}
+};
 
 // トップレベルとoverridesのrule名
 export function configuredRules(dir: string): string[] {

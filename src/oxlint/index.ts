@@ -1,19 +1,20 @@
+import { defaultExportOffConfig } from './config.js';
 import { configFiles } from './globs.js';
 import { jsConfig } from './javascript.js';
 import { nextConfig } from './next.js';
 import { nuxtConfig, nuxtIgnorePatterns } from './nuxt.js';
 import { reactConfig } from './react.js';
 import { tsConfig } from './typescript.js';
-import { vizeConfig, vizeNuxtConfig } from './vize.js';
+import { vizeConfigs } from './vize.js';
 import { vueConfig } from './vue.js';
 import { workersConfig, workersDefaultEntryFiles } from './workers.js';
 
-import type { VizePresetInput } from './vize.js';
+import type { VizeLintPresetInput } from './vize.js';
 import type { OxlintConfig } from 'oxlint';
 
 type LintPlugin = NonNullable<OxlintConfig['plugins']>[number];
 
-interface OxlintConfigOptions {
+type OxlintConfigOptions = {
 	features?: {
 		/** Defaults to true */
 		js?: boolean;
@@ -34,10 +35,10 @@ interface OxlintConfigOptions {
 		/** Defaults to false. true targets src/index.{ts,js} */
 		workers?: boolean | { entry: string[] };
 		/** Defaults to false. Requires oxlint-plugin-vize */
-		vize?: boolean | { preset?: VizePresetInput };
+		vize?: boolean | { preset?: VizeLintPresetInput };
 	};
 	overrides?: Partial<OxlintConfig>;
-}
+};
 
 function defineOxlintConfig(opts: OxlintConfigOptions = {}): OxlintConfig {
 	const f = opts.features ?? {};
@@ -60,28 +61,18 @@ function defineOxlintConfig(opts: OxlintConfigOptions = {}): OxlintConfig {
 	if (next) plugins.push('nextjs');
 	if (vitest) plugins.push('vitest');
 
-	const configs: OxlintConfig[] = [];
-	if (js) configs.push(jsConfig());
-	if (ts) configs.push(tsConfig(typeAware));
-	if (vue) configs.push(vueConfig());
-	if (nuxt) configs.push(nuxtConfig());
-	if (vize) configs.push(vizeConfig(vizePreset));
-	if (vize && nuxt) configs.push(vizeNuxtConfig());
-	if (react) configs.push(reactConfig());
-	if (next) configs.push(nextConfig());
-	if (workers) configs.push(workersConfig(workers === true ? workersDefaultEntryFiles : workers.entry));
-	// 言語別設定より後に適用
-	configs.push({
-		overrides: [
-			{
-				// default export必須
-				files: configFiles,
-				rules: {
-					'import/no-default-export': 'off',
-				},
-			},
-		],
-	});
+	const configs: OxlintConfig[] = [
+		...(js ? [jsConfig()] : []),
+		...(ts ? [tsConfig(typeAware)] : []),
+		...(vue ? [vueConfig()] : []),
+		...(nuxt ? [nuxtConfig()] : []),
+		...(vize ? vizeConfigs(vizePreset, nuxt) : []),
+		...(react ? [reactConfig()] : []),
+		...(next ? [nextConfig()] : []),
+		...(workers ? [workersConfig(workers === true ? workersDefaultEntryFiles : workers.entry)] : []),
+		// 言語別設定より後に適用
+		defaultExportOffConfig(configFiles),
+	];
 
 	return {
 		...opts.overrides,
@@ -103,4 +94,4 @@ export { vueRules as oxlintVueRules } from './vue.js';
 export { reactRules as oxlintReactRules, reactJsxRules as oxlintReactJsxRules } from './react.js';
 
 export type { OxlintConfigOptions };
-export type { VizePreset, VizePresetInput } from './vize.js';
+export type { VizeLintPresetInput } from './vize.js';

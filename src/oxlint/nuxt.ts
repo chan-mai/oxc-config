@@ -1,3 +1,5 @@
+import { defaultExportOffConfig } from './config.js';
+
 import type { OxlintConfig } from 'oxlint';
 
 // Nuxtの生成物
@@ -18,14 +20,5 @@ export const nuxtDefaultExportFiles = [
 ];
 
 export function nuxtConfig(): OxlintConfig {
-	return {
-		overrides: [
-			{
-				files: nuxtDefaultExportFiles,
-				rules: {
-					'import/no-default-export': 'off',
-				},
-			},
-		],
-	};
+	return defaultExportOffConfig(nuxtDefaultExportFiles);
 }

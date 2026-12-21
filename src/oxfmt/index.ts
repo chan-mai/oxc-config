@@ -1,12 +1,12 @@
 import type { OxfmtConfig } from 'oxfmt';
 
-interface OxfmtConfigOptions {
+type OxfmtConfigOptions = {
 	features?: {
 		/** Defaults to false. Pass an object to configure sortTailwindcss */
 		tailwindcss?: OxfmtConfig['sortTailwindcss'];
 	};
 	overrides?: Partial<OxfmtConfig>;
-}
+};
 
 export const oxfmtBaseConfig: OxfmtConfig = {
 	useTabs: true,

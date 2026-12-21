@@ -1,3 +1,5 @@
+import { defaultExportOffConfig } from './config.js';
+
 import type { OxlintConfig } from 'oxlint';
 
 const ext = '{js,jsx,ts,tsx}';
@@ -11,16 +13,8 @@ export const nextDefaultExportFiles = [
 ];
 
 export function nextConfig(): OxlintConfig {
-	return {
-		overrides: [
-			{
-				files: nextDefaultExportFiles,
-				rules: {
-					'import/no-default-export': 'off',
-					// page等のdefault export対象
-					'react/only-export-components': 'off',
-				},
-			},
-		],
-	};
+	return defaultExportOffConfig(nextDefaultExportFiles, {
+		// page等のdefault export対象
+		'react/only-export-components': 'off',
+	});
 }

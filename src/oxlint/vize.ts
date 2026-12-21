@@ -1,18 +1,16 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { overrideConfig } from './config.js';
 
 import type { OxlintConfig } from 'oxlint';
+import type { VizeLintConfig, VizeLintConfigOptions, VizeLintPresetInput } from 'oxlint-plugin-vize';
 
-export type VizePreset = 'all' | 'ecosystem' | 'essential' | 'general-recommended' | 'happy-path' | 'incremental' | 'nuxt' | 'opinionated';
-
-export type VizePresetInput = VizePreset | readonly VizePreset[];
-
-interface VizeModule {
-	createVizeLintConfig(options: { preset: VizePresetInput }): OxlintConfig;
-}
+type VizeModule = {
+	createVizeLintConfig(options: VizeLintConfigOptions): VizeLintConfig;
+};
 
 // Nuxtがファイル名からコンポーネント名を決めるファイル
-export const vizeNuxtFiles = ['**/app/pages/**/*.vue', '**/app/layouts/**/*.vue', '**/app/app.vue', '**/app/error.vue'];
+const vizeNuxtFiles = ['**/app/pages/**/*.vue', '**/app/layouts/**/*.vue', '**/app/app.vue', '**/app/error.vue'];
 
 function loadVize(): VizeModule {
 	let resolved: string;
@@ -25,19 +23,16 @@ function loadVize(): VizeModule {
 	return require(fileURLToPath(resolved)) as VizeModule;
 }
 
-export function vizeConfig(preset: VizePresetInput): OxlintConfig {
-	return loadVize().createVizeLintConfig({ preset });
+export function vizeConfigs(preset: VizeLintPresetInput, nuxt: boolean): OxlintConfig[] {
+	const configs: OxlintConfig[] = [loadVize().createVizeLintConfig({ preset })];
+	if (nuxt) {
+		configs.push(
+			overrideConfig(vizeNuxtFiles, {
+				'vize/vue/multi-word-component-names': 'off',
+			}),
+		);
+	}
+	return configs;
 }
 
-export function vizeNuxtConfig(): OxlintConfig {
-	return {
-		overrides: [
-			{
-				files: vizeNuxtFiles,
-				rules: {
-					'vize/vue/multi-word-component-names': 'off',
-				},
-			},
-		],
-	};
-}
+export type { VizeLintPresetInput };

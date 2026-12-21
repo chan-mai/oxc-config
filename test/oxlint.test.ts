@@ -6,11 +6,11 @@ import type { LintResult } from './helpers.js';
 // undefined: 報告なし
 type Case = [filename: string, code: string, severity: 'error' | 'warning' | undefined];
 
-interface Fixture {
+type Fixture = {
 	name: string;
 	linter?: 'oxlint-vize';
 	cases: Case[];
-}
+};
 
 const fixtures: Fixture[] = [
 	{

@@ -17,10 +17,10 @@ const toolPackages = ['oxlint', 'oxfmt', 'oxlint-plugin-vize', 'oxlint-tsgolint'
 // lint, 整形に不要なbuild script
 const deniedBuilds = ['esbuild'];
 
-interface PackageJson {
+type PackageJson = {
 	name?: string;
 	devDependencies?: Record<string, string>;
-}
+};
 
 function readJson(path: string): PackageJson {
 	return JSON.parse(readFileSync(path, 'utf8')) as PackageJson;

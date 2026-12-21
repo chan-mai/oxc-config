@@ -1,3 +1,4 @@
+import { overrideConfig } from './config.js';
 import { vueFiles } from './globs.js';
 import { jsRules } from './javascript.js';
 import { tsRules } from './typescript.js';
@@ -11,16 +12,9 @@ export const vueRules: DummyRuleMap = {
 };
 
 export function vueConfig(): OxlintConfig {
-	return {
-		overrides: [
-			{
-				files: vueFiles,
-				rules: {
-					...jsRules,
-					...tsRules,
-					...vueRules,
-				},
-			},
-		],
-	};
+	return overrideConfig(vueFiles, {
+		...jsRules,
+		...tsRules,
+		...vueRules,
+	});
 }
