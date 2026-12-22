@@ -1,6 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import { jsFiles } from './globs.js';
 
 import type { DummyRuleMap, OxlintConfig } from 'oxlint';
+
+export const ifBracesPluginPath = fileURLToPath(import.meta.resolve('@chan-mai/oxc-config/oxlint-plugin'));
 
 export const jsRules: DummyRuleMap = {
 	// TODO: path aliasを使わないとwarnする
@@ -9,6 +12,8 @@ export const jsRules: DummyRuleMap = {
 	// 	],
 	// }],
 	eqeqeq: ['error', 'always', { null: 'ignore' }],
+	curly: ['error', 'multi-line'],
+	'oxc-config/if-braces': 'error',
 	'no-var': ['error'],
 	'prefer-arrow-callback': ['error'],
 	'no-throw-literal': ['error'],

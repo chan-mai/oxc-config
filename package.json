@@ -23,6 +23,10 @@
 		"./oxfmt": {
 			"import": "./built/oxfmt/index.mjs",
 			"types": "./built/oxfmt/index.d.mts"
+		},
+		"./oxlint-plugin": {
+			"import": "./built/oxlint-plugin.mjs",
+			"types": "./built/oxlint-plugin.d.mts"
 		}
 	},
 	"publishConfig": {

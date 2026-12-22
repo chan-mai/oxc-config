@@ -1,6 +1,6 @@
 import { defaultExportOffConfig } from './config.js';
 import { configFiles } from './globs.js';
-import { jsConfig } from './javascript.js';
+import { ifBracesPluginPath, jsConfig } from './javascript.js';
 import { nextConfig } from './next.js';
 import { nuxtConfig, nuxtIgnorePatterns } from './nuxt.js';
 import { reactConfig } from './react.js';
@@ -77,6 +77,7 @@ function defineOxlintConfig(opts: OxlintConfigOptions = {}): OxlintConfig {
 	return {
 		...opts.overrides,
 		plugins: opts.overrides?.plugins ?? plugins,
+		jsPlugins: [...(js || ts || vue ? [ifBracesPluginPath] : []), ...(opts.overrides?.jsPlugins ?? [])],
 		options: {
 			typeAware,
 			reportUnusedDisableDirectives: 'warn',

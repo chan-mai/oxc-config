@@ -18,6 +18,10 @@ const fixtures: Fixture[] = [
 		cases: [
 			['src/syntax.ts', 'eslint(no-var)', 'error'],
 			['src/syntax.ts', 'eslint(eqeqeq)', 'error'],
+			['src/if-braces-invalid.ts', 'eslint(curly)', 'error'],
+			['src/if-braces-invalid.ts', 'oxc-config(if-braces)', 'error'],
+			['src/if-braces-valid.ts', 'eslint(curly)', undefined],
+			['src/if-braces-valid.ts', 'oxc-config(if-braces)', undefined],
 			['src/legacy.js', 'eslint(no-var)', 'error'],
 			['src/legacy.js', 'import(no-default-export)', 'warning'],
 			['src/default-export.ts', 'import(no-default-export)', 'warning'],
